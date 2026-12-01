@@ -52,11 +52,20 @@ textarea {
   background: rgba(13, 2, 33, .8); color: var(--text); font: inherit; resize: vertical;
 }
 #total { font: italic 900 1.4rem Impact, "Arial Black", sans-serif; color: var(--gold); text-shadow: 2px 2px 0 var(--pink); }
-#categories { display: flex; gap: .5rem; padding: .75rem 0; overflow-x: auto; }
-#categories button { flex: none; padding: .5rem 1rem; border: 2px solid #7c3aed; border-radius: 999px; background: transparent; color: #c4b5fd; cursor: pointer; }
-#categories button.active { background: #7c3aed; color: #fff; }
-#list li[hidden] { display: none !important; }
+/* EXEMPLE : nombre de cartes par ligne (2 = deux colonnes) */
+#categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; padding: .75rem 0; }
+#categories[hidden], #list[hidden], #back[hidden] { display: none !important; }
 
+/* EXEMPLE : style des cartes de catégories (bordure, fond, texte, taille de l'écriture) */
+.cat-card { padding: 1.5rem 1rem; border: 2px solid #7c3aed; border-radius: 12px; background: #2a1347; color: #f3e8ff; font-size: 1.1rem; cursor: pointer; }
+
+/* EXEMPLE : style du bouton « Retour » */
+#back { margin: .5rem 0; padding: .5rem 1rem; border: 0; border-radius: 999px; background: #7c3aed; color: #fff; cursor: pointer; }
+
+/* EXEMPLE : couleur du titre de la catégorie */
+#cat-title { color: #c4b5fd; }
+
+#list li[hidden] { display: none !important; }
 body { background: #1a0b2e !important; color: #f3e8ff !important; }
 header { background: linear-gradient(#6d28d9, #1a0b2e) !important; }
 h1, .tag { color: #c4b5fd !important; }

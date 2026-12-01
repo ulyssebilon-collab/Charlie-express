@@ -29,6 +29,7 @@ function render() {
   const ul = $('#list');
   products.forEach(p => {
     const li = document.createElement('li');
+    li.dataset.cat = p.category || 'Autres'; // la catégorie du produit
     const info = document.createElement('div'); info.className = 'info';
     for (const [cls, txt] of [['name', p.name], ['desc', p.desc], ['price', eur(p.price)]]) {
       const d = document.createElement('div'); d.className = cls; d.textContent = txt; info.append(d); // textContent : pas d'injection HTML
@@ -43,6 +44,43 @@ function render() {
     li.append(info, qty);
     ul.append(li);
   });
+}
+
+// ÉCRAN 1 : les cartes de catégories
+function buildCategories() {
+  const nav = $('#categories');
+  const cats = [...new Set(products.map(p => p.category || 'Autres'))];
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cat-card';
+    b.textContent = c;
+    b.onclick = () => openCategory(c);
+    nav.append(b);
+  });
+  $('#back').onclick = showHome;
+  if (tg && tg.BackButton) tg.BackButton.onClick(showHome); // bouton retour de Telegram
+  showHome();
+}
+
+function showHome() {
+  $('#categories').hidden = false;
+  $('#list').hidden = true;
+  $('#back').hidden = true;
+  $('#cat-title').textContent = '';
+  if (tg && tg.BackButton) tg.BackButton.hide();
+}
+
+// ÉCRAN 2 : les articles d'une catégorie (les autres sont cachés, le panier reste intact)
+function openCategory(cat) {
+  document.querySelectorAll('#list li').forEach(li => {
+    li.hidden = li.dataset.cat !== cat;
+  });
+  $('#categories').hidden = true;
+  $('#list').hidden = false;
+  $('#back').hidden = false;
+  $('#cat-title').textContent = cat;
+  if (tg && tg.BackButton) tg.BackButton.show();
+  window.scrollTo(0, 0);
 }
 
 async function submit() {
@@ -75,7 +113,7 @@ async function submit() {
   }
   try {
     products = await (await fetch('/api/products')).json();
-    render(); refresh();
+    render(); buildCategories(); refresh();
     tg.MainButton.onClick(submit);
   } catch { $('#msg').textContent = 'Impossible de charger les produits.'; }
 })();

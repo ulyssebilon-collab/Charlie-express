@@ -13,9 +13,9 @@ if (!BOT_TOKEN || !ADMIN_CHAT_ID || !WEBAPP_URL) {
 
 // ⚠️ Les prix vivent ICI (en centimes) : le client ne peut pas les falsifier.
 const CATALOG = [
-  { id: 'p1', name: 'Produit exemple 1', desc: 'Description courte', price: 1200 },
-  { id: 'p2', name: 'Produit exemple 2', desc: 'Description courte', price: 850 },
-  { id: 'p3', name: 'Produit exemple 3', desc: 'Description courte', price: 2400 },
+  { id: 'p1', name: 'Test pizza', desc: 'test', price: 1000, category: 'Pizzas' },
+  { id: 'p2', name: 'Test pâtes', desc: 'test', price: 1000, category: 'Pâtes fraîches' },
+  { id: 'p3', name: 'Test local', desc: 'test', price: 1000, category: 'Produits locaux' },
 ];
 const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
 

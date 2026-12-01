@@ -70,6 +70,8 @@ const send = (res, code, body, type = 'application/json') => {
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
 
+const ls = d => { try { return fs.readdirSync(d).join(', '); } catch (e) { return '(dossier introuvable)'; } };
+
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
@@ -134,7 +136,9 @@ http.createServer((req, res) => {
     const tries = [path.join(__dirname, 'public', file), path.join(__dirname, file)];
     return fs.readFile(tries[0], (err, buf) => err
       ? fs.readFile(tries[1], (err2, buf2) => err2
-          ? (console.error('Fichier introuvable :', tries), send(res, 500, 'Erreur : fichier introuvable : ' + file, 'text/plain'))
+          ? (console.error('Fichier introuvable :', tries), send(res, 500, 'Erreur : fichier introuvable : ' + file +
+              '\nFichiers vus a la racine : ' + ls(__dirname) +
+              '\nFichiers vus dans public : ' + ls(path.join(__dirname, 'public')), 'text/plain; charset=utf-8'))
           : send(res, 200, buf2, type))
       : send(res, 200, buf, type));
   }

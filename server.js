@@ -67,7 +67,7 @@ const HEADERS = {
 };
 const send = (res, code, body, type = 'application/json') => {
   res.writeHead(code, { ...HEADERS, 'Content-Type': type });
-  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
 
 const FILES = {
@@ -131,8 +131,12 @@ http.createServer((req, res) => {
     return handleOrder(req, res).catch(e => { console.error(e); send(res, 500, { error: 'Erreur serveur' }); });
   if (req.method === 'GET' && FILES[url]) {
     const [file, type] = FILES[url];
-    return fs.readFile(path.join(__dirname, 'public', file), (err, buf) =>
-      err ? send(res, 500, 'Erreur', 'text/plain') : send(res, 200, buf, type));
+    const tries = [path.join(__dirname, 'public', file), path.join(__dirname, file)];
+    return fs.readFile(tries[0], (err, buf) => err
+      ? fs.readFile(tries[1], (err2, buf2) => err2
+          ? (console.error('Fichier introuvable :', tries), send(res, 500, 'Erreur : fichier introuvable : ' + file, 'text/plain'))
+          : send(res, 200, buf2, type))
+      : send(res, 200, buf, type));
   }
   send(res, 404, 'Introuvable', 'text/plain');
 }).listen(PORT, () => console.log(`Serveur sur le port ${PORT}`));

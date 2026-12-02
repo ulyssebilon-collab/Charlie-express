@@ -22,7 +22,7 @@ const CATALOG = [
   { id: 'p5', name: 'CALI',        desc: 'Exemple description', price: 600,  category: 'CALI' },
   { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'FROZEN' },
   { id: 'p7', name: '2G', desc: 'Exemple description', price: 1000, category: 'JAUNE' },
-  { id: 'p8', name: '4G', desc: 'Exemple description', price: 2000, category: 'JAUNE' },
+  { id: 'p8', name: '4G', desc: 'mousseux de fou', price: 2000, category: 'JAUNE' },
   { id: 'p9', name: '6G', desc: 'Exemple description', price: 3000, category: 'JAUNE' },
    { id: 'p10', name: '10G', desc: 'Exemple description', price: 10000, category: 'JAUNE' },
    { id: 'p11', name: '25G', desc: 'Exemple description', price: 16000, category: 'JAUNE' },

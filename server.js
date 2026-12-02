@@ -12,7 +12,6 @@ if (!BOT_TOKEN || !ADMIN_CHAT_ID || !WEBAPP_URL) {
 }
 
 // ⚠️ Les prix vivent ICI (en centimes) : le client ne peut pas les falsifier.
-// ✏️ À CHANGER : name = nom du produit, desc = description,
 // price = prix en centimes (1000 = 10,00 €), category = nom de la catégorie.
 // Pour une même catégorie, écris exactement le même nom sur tous ses produits.
 const CATALOG = [

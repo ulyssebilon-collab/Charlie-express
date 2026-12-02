@@ -48,7 +48,7 @@ const CATALOG = [
   { id: 'p31', name: '4.5G',        desc: 'Exemple description', price: 5000,  category: 'FROZEN' },
   { id: 'p32', name: '10G',        desc: 'Exemple description', price: 10000,  category: 'FROZEN' },
 ];
-const BY_ID = new Map(PRODUCTS.map(p => [p.id, p]));
+const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const tgCall = (method, body) =>
   fetch(`${API}/${method}`, {

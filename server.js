@@ -48,6 +48,7 @@ const CATALOG = [
   { id: 'p31', name: '4.5G',        desc: 'Exemple description', price: 5000,  category: 'FROZEN' },
   { id: 'p32', name: '10G',        desc: 'Exemple description', price: 10000,  category: 'FROZEN' },
 ];
+const BY_ID = new Map(PRODUCTS.map(p => [p.id, p]));
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const tgCall = (method, body) =>
   fetch(`${API}/${method}`, {
@@ -138,10 +139,13 @@ async function handleOrder(req, res) {
   const handle = user.username ? `@${esc(user.username)}` : `id ${user.id}`;
   const orderId = crypto.randomBytes(3).toString('hex').toUpperCase();
 
-  const text =
-    `🛒 <b>Nouvelle commande #${orderId}</b>\n` +
-    `Client : ${esc(who)} (${handle})\n\n${lines.join('\n')}\n\n` +
-    `<b>Total : ${eur(total)}</b>` + (note ? `\n\n📝 ${esc(note)}` : '');
+   const text =
+    `🍕 <b>Nouvelle commande</b>\n\n` +
+    lines.join('\n') +
+    `\n\n<b>Total : ${eur(total)}</b>` +
+    `\n👤 ${name}` +
+    `\n📞 ${phone}` +
+    `\n📍 ${address}`;
 
   const r = await tgCall('sendMessage', { chat_id: ADMIN_CHAT_ID, text, parse_mode: 'HTML' });
   if (!r.ok) { console.error('Erreur Telegram :', r.description); return send(res, 502, { error: 'Envoi impossible' }); }

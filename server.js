@@ -16,11 +16,17 @@ if (!BOT_TOKEN || !ADMIN_CHAT_ID || !WEBAPP_URL) {
 // Pour une même catégorie, écris exactement le même nom sur tous ses produits.
 const CATALOG = [
   { id: 'p1', name: 'DRY',          desc: 'Exemple description', price: 1000, category: 'DRY' },
-  { id: 'p2', name: 'JAUNE', desc: 'Exemple description', price: 1200, category: 'FROZEN' },
+  { id: 'p2', name: 'JAUNE', desc: 'Exemple description', price: 1200, category: 'JAUNE' },
   { id: 'p3', name: 'FILTRER',   desc: 'Exemple description', price: 900,  category: 'FILTRER' },
-  { id: 'p4', name: 'BHEU',  desc: 'Exemple description', price: 400,  category: 'JAUNE' },
+  { id: 'p4', name: 'BHEU',  desc: 'Exemple description', price: 400,  category: '  WEED' },
   { id: 'p5', name: 'CALI',        desc: 'Exemple description', price: 600,  category: 'CALI' },
-  { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'BHEU' },
+  { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'FROZEN' },
+  { id: 'p7', name: '2G', desc: 'Exemple description', price: 1000, category: 'JAUNE' },
+  { id: 'p8', name: '4G', desc: 'Exemple description', price: 2000, category: 'JAUNE' },
+  { id: 'p9', name: '6G', desc: 'Exemple description', price: 3000, category: 'JAUNE' },
+   { id: 'p10', name: '10G', desc: 'Exemple description', price: 10000, category: 'JAUNE' },
+   { id: 'p11', name: '25G', desc: 'Exemple description', price: 16000, category: 'JAUNE' },
+   { id: 'p12', name: '100G', desc: 'Exemple description', price: 30000, category: 'JAUNE' },
 ];
 const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
 

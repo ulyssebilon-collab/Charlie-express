@@ -70,3 +70,6 @@ body { background: #1a0b2e !important; color: #f3e8ff !important; }
 header { background: linear-gradient(#6d28d9, #1a0b2e) !important; }
 h1, .tag { color: #c4b5fd !important; }
 .sun { background: #a855f7 !important; box-shadow: 0 0 60px #a855f7 !important; }
+#recap { margin: 16px 0; padding: 12px; border: 1px solid #ccc; border-radius: 10px; }
+#recap h3 { margin: 0 0 8px; }
+#recap-list { margin: 0; padding-left: 18px; }

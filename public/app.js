@@ -14,6 +14,18 @@ function refresh() {
   const t = total();
   $('#total').textContent = t ? `Total : ${eur(t)}` : '';
   products.forEach(p => { $('#q-' + p.id).textContent = cart.get(p.id) || 0; });
+
+  const recap = $('#recap-list');
+  recap.textContent = '';
+  products.forEach(p => {
+    const q = cart.get(p.id) || 0;
+    if (!q) return;
+    const li = document.createElement('li');
+    li.textContent = `${q} × ${p.name} — ${eur(p.price * q)}`;
+    recap.append(li);
+  });
+  $('#recap').hidden = !cart.size;
+
   if (!tg) return;
   if (t) { tg.MainButton.setText(`Commander · ${eur(t)}`); tg.MainButton.show(); }
   else tg.MainButton.hide();

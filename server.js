@@ -15,12 +15,12 @@ if (!BOT_TOKEN || !ADMIN_CHAT_ID || !WEBAPP_URL) {
 // price = prix en centimes (1000 = 10,00 €), category = nom de la catégorie.
 // Pour une même catégorie, écris exactement le même nom sur tous ses produits.
 const CATALOG = [
-  { id: 'p1', name: 'DRY',          desc: 'Exemple description', price: 1000, category: 'Exemple Pizzas' },
-  { id: 'p2', name: 'JAUNE', desc: 'Exemple description', price: 1200, category: 'Exemple Pâtes fraîches' },
-  { id: 'p3', name: 'FILTRER',   desc: 'Exemple description', price: 900,  category: 'Exemple Pâtes sèches' },
-  { id: 'p4', name: 'BHEU',  desc: 'Exemple description', price: 400,  category: 'Exemple Produits locaux' },
-  { id: 'p5', name: 'CALI',        desc: 'Exemple description', price: 600,  category: 'Exemple Desserts' },
-  { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'Exemple Boissons' },
+  { id: 'p1', name: 'DRY',          desc: 'Exemple description', price: 1000, category: 'DRY' },
+  { id: 'p2', name: 'JAUNE', desc: 'Exemple description', price: 1200, category: 'FROZEN' },
+  { id: 'p3', name: 'FILTRER',   desc: 'Exemple description', price: 900,  category: 'FILTRER' },
+  { id: 'p4', name: 'BHEU',  desc: 'Exemple description', price: 400,  category: 'JAUNE' },
+  { id: 'p5', name: 'CALI',        desc: 'Exemple description', price: 600,  category: 'CALI' },
+  { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'BHEU' },
 ];
 const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
 

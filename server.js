@@ -15,7 +15,7 @@ if (!BOT_TOKEN || !ADMIN_CHAT_ID || !WEBAPP_URL) {
 // price = prix en centimes (1000 = 10,00 €), category = nom de la catégorie.
 // Pour une même catégorie, écris exactement le même nom sur tous ses produits.
 const CATALOG = [
-  { id: 'p1', name: 'DRY',          desc: 'Exemple description', price: 1000, category: 'DRY' },
+  { id: 'p1', DRY: 'DRY',          desc: 'Exemple description', price: 1000, category: 'DRY' },
   { id: 'p2', name: 'JAUNE', desc: 'Exemple description', price: 1200, category: 'JAUNE' },
   { id: 'p3', name: 'FILTRER',   desc: 'Exemple description', price: 900,  category: 'FILTRER' },
   { id: 'p4', name: 'BHEU',  desc: 'Exemple description', price: 400,  category: '  WEED' },
@@ -35,7 +35,7 @@ const CATALOG = [
     { id: 'p18', name: '25G',  desc: 'Exemple description', price: 18000,  category: '  WEED' },
     { id: 'p19', name: '50G',  desc: 'Exemple description', price: 35000,  category: '  WEED' },
     { id: 'p20', name: '480G',  desc: 'Exemple description', price: 53000,  category: '  WEED' },
-  { id: 'p21', name: '1.1G',          desc: 'Exemple description', price: 1000, category: 'DRY' },
+  { id: 'p21', DRY: '1.1G',          desc: 'Exemple description', price: 1000, category: 'DRY' },
   { id: 'p22', name: '2.2G',          desc: 'Exemple description', price: 2000, category: 'DRY' },
   { id: 'p23', name: '3.3G',          desc: 'Exemple description', price: 3000, category: 'DRY' },
   { id: 'p24', name: '5.5G',          desc: 'Exemple description', price: 5000, category: 'DRY' },
@@ -48,12 +48,6 @@ const CATALOG = [
   { id: 'p31', name: '4.5G',        desc: 'Exemple description', price: 5000,  category: 'FROZEN' },
   { id: 'p32', name: '10G',        desc: 'Exemple description', price: 10000,  category: 'FROZEN' },
 ];
-const text =
-  `🍕 <b>Nouvelle commande</b>\n\n` +
-  lines.join('\n') +
-  `\n\n<b>Total : ${eur(total)}</b>`;
-const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
-
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const tgCall = (method, body) =>
   fetch(`${API}/${method}`, {

@@ -22,7 +22,6 @@ const CATALOG = [
   { id: 'p5', name: 'CALI',        desc: 'Exemple description', price: 600,  category: 'Exemple Desserts' },
   { id: 'p6', name: 'FROZEN',        desc: 'Exemple description', price: 300,  category: 'Exemple Boissons' },
 ];
-];
 const BY_ID = new Map(CATALOG.map(p => [p.id, p]));
 
 const API = `https://api.telegram.org/bot${BOT_TOKEN}`;

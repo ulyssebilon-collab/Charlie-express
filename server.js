@@ -139,13 +139,10 @@ async function handleOrder(req, res) {
   const handle = user.username ? `@${esc(user.username)}` : `id ${user.id}`;
   const orderId = crypto.randomBytes(3).toString('hex').toUpperCase();
 
-   const text =
-    `🍕 <b>Nouvelle commande</b>\n\n` +
-    lines.join('\n') +
-    `\n\n<b>Total : ${eur(total)}</b>` +
-    `\n👤 ${name}` +
-    `\n📞 ${phone}` +
-    `\n📍 ${address}`;
+ const text = `🛒 <b>Nouvelle commande #${orderId}</b>\n` +
+  `Client : ${esc(who)} (${handle})\n\n${lines.join('\n')}\n\n` +
+  `<b>Total : ${eur(total)}</b>` +
+  (note ? `\n\n📝 ${esc(note)}` : '');
 
   const r = await tgCall('sendMessage', { chat_id: ADMIN_CHAT_ID, text, parse_mode: 'HTML' });
   if (!r.ok) { console.error('Erreur Telegram :', r.description); return send(res, 502, { error: 'Envoi impossible' }); }

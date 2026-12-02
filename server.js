@@ -132,7 +132,7 @@ async function handleOrder(req, res) {
     if (!p || !Number.isInteger(qty) || qty < 1 || qty > 20)
       return send(res, 400, { error: 'Article invalide' });
     total += p.price * qty;
-    lines.push(`• ${qty} × ${esc(p.name)} — ${eur(p.price * qty)}`);
+   lines.push(`📦 <b>${esc(p.category)}</b>\n• ${qty} × ${esc(p.name)} — ${eur(p.price * qty)}`);
   }
   const note = typeof data.note === 'string' ? data.note.trim().slice(0, 300) : '';
   const who = [user.first_name, user.last_name].filter(Boolean).join(' ');
